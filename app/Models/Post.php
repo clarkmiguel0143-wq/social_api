@@ -33,4 +33,9 @@ class Post extends Model
     {
         return $this->belongsToMany(User::class, 'likes')->withTimestamps();
     }
+
+    public function isLikedBy(User $user)
+    {
+        return $this->likedByUsers()->where('user_id', $user->id)->exist();
+    }
 }
